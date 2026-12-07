@@ -27,12 +27,5 @@ for l in lines:
 A = np.array(rows)
 sx, *_ = np.linalg.lstsq(A, bx, rcond=None)
 sy, *_ = np.linalg.lstsq(A, by, rcond=None)
-
-# sanity checks
-print("max residual:", abs(A @ sx - bx).max(), abs(A @ sy - by).max())  # ~0 => consistent
-# a node is uniquely determined only if it has no freedom in the nullspace
-_, S, Vt = np.linalg.svd(A)
-null = Vt[np.sum(S > 1e-9):]
-for n in ("SHOVEL", "X"):
-    print(n, round(sx[idx[n]]), round(sy[idx[n]]),
-          "determined" if np.allclose(null[:, idx[n]], 0) else "UNDERDETERMINED")
+print("SHOVEL", round(sx[idx["SHOVEL"]]), round(sy[idx["SHOVEL"]]))
+print("X", round(sx[idx["X"]]), round(sy[idx["X"]]))
